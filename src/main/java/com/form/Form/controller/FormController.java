@@ -1,8 +1,10 @@
 package com.form.Form.controller;
 
-import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
 
 @Controller
 public class FormController {
@@ -11,17 +13,42 @@ public class FormController {
         return "index";
     }
 
+    @PostMapping("/postado")
+    public String cadastrar(@RequestParam String nome,
+                            @RequestParam String sobrenome,
+                            @RequestParam String data_nas,
+                            @RequestParam String email,
+                            @RequestParam String cpf){
 
-    @PostMapping("/")
-    public String cadastrar(@RequestParam(required = false) String nome,
-                            @RequestParam(required = false) String email,
-                            @RequestParam(required = false) int idade,
-                            Model model){
+        if (nome == null || nome.isBlank()
+                || sobrenome == null || sobrenome.isBlank()
+                || data_nas == null || data_nas.isBlank()
+                || email == null || email.isBlank()
+                || cpf == null || cpf.isBlank()) {
 
-        model.addAttribute("nome", nome);
-        model.addAttribute("email", email);
-        model.addAttribute("idade", idade);
-        return "sucesso";
+            throw new IllegalArgumentException("Todos os campos são obrigatórios.");
+        }
+
+        try{
+
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/User",
+                                                                 "root",
+                                                                 "123exemple");
+
+            Statement stt = connection.createStatement();
+            stt.executeUpdate(
+                    "INSERT INTO usuario (nome, sobrenome, data_nas, email, cpf) " +
+                            "VALUES ('" + nome + "', '" + sobrenome + "', '" + data_nas +
+                            "', '" + email + "', '" + cpf + "')"
+            );
+
+        stt.close();
+        connection.close();
+
+        } catch (Exception e){
+            System.out.println("ERROR: "+ e.getMessage());
+        }
+
+             return "sucesso";
     }
-
 }

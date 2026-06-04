@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Erro - Algo deu errado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f3f1;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            border: 0.5px solid #ddd;
+            border-radius: 12px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .icon-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #FCEBEB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .icon-circle svg {
+            width: 32px;
+            height: 32px;
+            stroke: #A32D2D;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .error-code {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #A32D2D;
+            background: #FCEBEB;
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        .btn-wrap {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            background: #534AB7;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+
+        .btn-outline {
+            padding: 10px 22px;
+            background: transparent;
+            color: #1a1a1a;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            border: 0.5px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+        .btn:active, .btn-outline:active { transform: scale(0.98); }
+        .btn-outline:hover { background: #f4f3f1; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="icon-circle">
+        <svg viewBox="0 0 24 24">
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+            <circle cx="12" cy="12" r="10"/>
+        </svg>
+    </div>
+    <span class="error-code">Erro 500</span>
+    <h1>Algo deu errado</h1>
+    <p>Ocorreu um erro inesperado no servidor. Tente novamente em alguns instantes ou volte ao início.</p>
+    <div class="btn-wrap">
+        <a class="btn-outline" href="/">Voltar ao início</a>
+        <a class="btn" href="javascript:location.reload()">Tentar novamente</a>
+    </div>
+</div>
+</body>
+</html>

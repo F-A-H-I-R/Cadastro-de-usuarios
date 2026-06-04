@@ -1,20 +1,101 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Sucesso</title>
+    <title>Cadastro Realizado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f3f1;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            border: 0.5px solid #ddd;
+            border-radius: 12px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .icon-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #eaf3de;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .icon-circle svg {
+            width: 32px;
+            height: 32px;
+            stroke: #3B6D11;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        .btn {
+            padding: 10px 28px;
+            background: #534AB7;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+        .btn:active { transform: scale(0.98); }
+    </style>
 </head>
 <body>
-    <h1>Sucesso</h1>
-
-    <div>
-
-        <p>Nome: <span th:text="${nome}"> </span> </p>
-        <p>Idade: <span th:text="${idade}"> </span> </p>
-        <p>Email: <span th:text="${email}"> </span> </p>
-
-
+<div class="card">
+    <div class="icon-circle">
+        <svg viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
     </div>
-
+    <h1>Cadastro realizado com sucesso!</h1>
+    <p>Seus dados foram registrados. Você já pode acessar sua conta normalmente.</p>
+    <a class="btn" href="/">Voltar ao início</a>
+</div>
 </body>
 </html>
